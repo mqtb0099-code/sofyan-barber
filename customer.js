@@ -136,7 +136,7 @@ function ticketHtml(r, opts = {}) {
     ${exp ? `<div class="note warn">الحلاق متأخر حاليا. الوقت المتوقع لبدء خدمتك حوالي <b>${fmtTime(r.expected_start_at)}</b> (تقديري وليس موعدا مضمونا، وقد يتغير).</div>` : ''}
     <div class="muted">الحجز مجاني، والدفع داخل الصالون بعد الخدمة.</div>
     <div class="row c" style="margin-top:14px">${salonWa ? `<a class="btn ok sm" target="_blank" rel="noopener" href="${waLink(salonWa, MSG.toSalon(r))}">أرسل تفاصيل الحجز للصالون واتساب</a>` : ''}
-    ${opts.cancel && r.status === 'confirmed' ? `<button class="btn red sm" id="cancelBtn">إلغاء الحجز</button>` : ''}</div></div>`;
+    ${opts.cancel && r.status === 'confirmed' ? `<button class="btn red sm" id="cancelBtn">إلغاء الحجز</button>` : ''}</div>${makerHtml()}</div>`;
 }
 function showTicket(r) {
   app.innerHTML = `<h2 style="color:var(--ok);text-align:center">تم تأكيد حجزك ✓</h2>${ticketHtml(r, { cancel: true })}

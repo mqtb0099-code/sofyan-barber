@@ -11,7 +11,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 const LOGO_SVG = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#0B3D2E"/><path d="M69 33 C69 22 31 20 31 37 C31 53 69 47 69 64 C69 80 31 78 31 67" fill="none" stroke="#F7F3E8" stroke-width="10" stroke-linecap="round"/><rect x="62" y="84" width="16" height="5" rx="2.5" fill="#C8A24A"/></svg>';
 const brandHtml = (href = 'index.html') => `<a class="brand" href="${href}">${LOGO_SVG}<span><b>SOFYAN<i>BARBER</i></b></span></a>`;
-const footHtml = () => `<div class="foot"><div class="row c" style="gap:8px"><span style="width:26px;height:26px;display:inline-block">${LOGO_SVG}</span><b>SOFYAN</b> <span style="color:#C8A24A;letter-spacing:2px;font-size:11px">BARBER</span></div><div>نظام ذكي لحجز وإدارة مواعيد صالونات الحلاقة</div></div>`;
+const makerHtml = () => `<div class="maker"><small>صُنع بواسطة</small><b>سفيان</b></div>`;
+const footHtml = () => `<div class="foot"><div class="row c" style="gap:8px"><span style="width:26px;height:26px;display:inline-block">${LOGO_SVG}</span><b>SOFYAN</b> <span style="color:#C8A24A;letter-spacing:2px;font-size:11px">BARBER</span></div><div>نظام ذكي لحجز وإدارة مواعيد صالونات الحلاقة</div>${makerHtml()}</div>`;
 
 // ---------- formatting ----------
 const fmtTime = d => new Date(d).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit', timeZone: TZ });
