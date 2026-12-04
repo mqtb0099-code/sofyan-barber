@@ -104,3 +104,5 @@ table.t th{color:var(--mut);font-weight:600;white-space:nowrap}
 .maker b{display:inline-block;font-size:30px;font-weight:800;color:#B8922F;letter-spacing:0;padding:2px 6px 8px;border-bottom:4px solid #C8A24A;border-radius:0 0 3px 3px;margin-top:2px;font-family:inherit}
 .ticket .maker{margin-top:14px;padding-top:12px;border-top:1px dashed #d9cfae}.ticket .maker b{font-size:24px}
 @media print{body::before{content:"SOFYAN BARBER   |   سفيان";display:block;text-align:center;font-size:18px;font-weight:800;color:#8a6d1f;padding:6px 0 10px;border-bottom:2px solid #C8A24A;margin-bottom:12px}body::after{content:"صُنع بواسطة  سفيان";display:block;text-align:center;font-size:16px;font-weight:800;color:#8a6d1f;padding-top:12px;border-top:2px solid #C8A24A;margin-top:12px}}
+
+.pin{vertical-align:-3px;margin-inline-end:4px;color:var(--gold,#C8A24A)}

@@ -37,7 +37,7 @@ function viewHome() {
   <section class="hero">
     <div style="width:84px;height:84px;margin:0 auto">${LOGO_SVG}</div>
     <h1>${esc(s.name)}</h1>
-    ${s.city || s.address ? `<p class="loc">📍 ${[s.city, s.address].filter(Boolean).map(esc).join(' - ')}</p>` : ''}
+    ${s.city || s.address ? `<p class="loc"><svg class="pin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg> ${[s.city, s.address].filter(Boolean).map(esc).join(' - ')}</p>` : ''}
     <p>${esc(s.description || '')}</p>
     <div class="row c" style="margin-top:16px">
       <a class="btn gold" href="#/book">احجز موعدك</a>
@@ -52,7 +52,7 @@ function viewHome() {
   </section>
   <section class="sec"><h2>الحلاقون</h2>${barbersList(true)}<div class="row c" style="margin-top:12px"><a class="btn line" href="#/barbers">كل الحلاقين ومواعيدهم</a></div></section>
   <section class="sec"><h2>مواعيد العمل</h2><div class="card">${D.barbers.some(b => b.schedule.length) ? allHours() : '<span class="muted">ستظهر مواعيد العمل هنا.</span>'}${s.hours_text ? `<p>${esc(s.hours_text)}</p>` : ''}</div></section>
-  <section class="sec"><h2>التواصل</h2><div class="card">${s.city || s.address ? `<p style="margin-top:0">📍 ${[s.city, s.address].filter(Boolean).map(esc).join(' - ')}</p>` : ''}
+  <section class="sec"><h2>التواصل</h2><div class="card">${s.city || s.address ? `<p style="margin-top:0"><svg class="pin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg> ${[s.city, s.address].filter(Boolean).map(esc).join(' - ')}</p>` : ''}
     ${(phoneBtn || waBtn) ? `<div class="row">${phoneBtn}${waBtn}</div>` : '<p class="muted">رقم التواصل سيظهر هنا قريبا.</p>'}</div></section>
   <section class="sec"><h2>عندك حجز؟</h2><div class="card"><div class="row"><a class="btn green" href="#/my">تابع حجزك أو ألغه</a></div></div></section>
   ${footHtml()}`;
@@ -139,7 +139,7 @@ function ticketHtml(r, opts = {}) {
     ${opts.cancel && r.status === 'confirmed' ? `<button class="btn red sm" id="cancelBtn">إلغاء الحجز</button>` : ''}</div>${makerHtml()}</div>`;
 }
 function showTicket(r) {
-  app.innerHTML = `<h2 style="color:var(--ok);text-align:center">تم تأكيد حجزك ✓</h2>${ticketHtml(r, { cancel: true })}
+  app.innerHTML = `<h2 style="color:var(--ok);text-align:center">تم تأكيد حجزك</h2>${ticketHtml(r, { cancel: true })}
   <div class="note">احتفظ برقم الحجز. تقدر تتابع حجزك أو تلغيه من صفحة «حجوزاتي» برقم الحجز ورقم موبايلك.</div>
   <div class="note">${esc(D.settings.cancel_policy_text)}</div>
   <div class="row c"><a class="btn green" href="#/my">حجوزاتي</a><a class="btn line" href="#/">الرئيسية</a></div>${footHtml()}`;

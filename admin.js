@@ -142,7 +142,7 @@ async function viewHome(quiet) {
   const v = $('#view');
   v.innerHTML = `
   ${todo.length ? `<div class="note warn"><b>خطوات لتجهيز الحجز للعملاء:</b><ul style="margin:6px 0 0;padding-inline-start:20px">${todo.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
-  ${stale ? `<div class="note">لم تحفظ نسخة احتياطية منذ أكثر من أسبوع. من الإعدادات ← تصدير نسخة احتياطية.</div>` : ''}
+  ${stale ? `<div class="note">لم تحفظ نسخة احتياطية منذ أكثر من أسبوع. من الإعدادات ثم تصدير نسخة احتياطية.</div>` : ''}
   <div class="stats">
    ${[['حجوزات اليوم', dash.today_total], ['الحجوزات القادمة', dash.upcoming], ['وصلوا اليوم', dash.arrived_total], ['ينتظرون', dash.waiting], ['تحت الخدمة', dash.in_service], ['مكتملة اليوم', dash.completed], ['ملغاة اليوم', dash.cancelled], ['لم يحضروا اليوم', dash.no_show]].map(([l, n]) => `<div class="stat"><b>${num(n)}</b><span>${l}</span></div>`).join('')}
    <div class="stat"><b>${money(dash.revenue_today)}</b><span>إيراد اليوم</span></div><div class="stat"><b>${money(dash.revenue_total)}</b><span>إجمالي الإيرادات المسجلة</span></div></div>
@@ -201,7 +201,7 @@ async function refreshSchedule(barberId, afterDelay) {
   if (!afterDelay) await viewHome(true);
   if (!aff.length) { if (!afterDelay) toast('تم تحديث المواعيد. لا يوجد عملاء تغير وقتهم.'); return; }
   const m = modal(`<h3>تم تحديث المواعيد</h3><p class="muted">هؤلاء العملاء تغير وقتهم المتوقع. اضغط لإرسال رسالة واتساب جاهزة لكل واحد.</p>
-   ${aff.map(a => `<div class="q-item"><div><b>${esc(a.customer_name)}</b><div class="muted">${esc(a.barber_name)} - كان ${fmtTime(a.start_at)} ← المتوقع حوالي ${fmtTime(a.expected_start_at)} ${a.delay_minutes ? `(تأخير ${num(a.delay_minutes)} د)` : '(رجع للموعد الأصلي)'}</div></div><button class="btn ok sm" data-n="${a.id}">رسالة واتساب</button></div>`).join('')}
+   ${aff.map(a => `<div class="q-item"><div><b>${esc(a.customer_name)}</b><div class="muted">${esc(a.barber_name)} - كان ${fmtTime(a.start_at)} والمتوقع حوالي ${fmtTime(a.expected_start_at)} ${a.delay_minutes ? `(تأخير ${num(a.delay_minutes)} د)` : '(رجع للموعد الأصلي)'}</div></div><button class="btn ok sm" data-n="${a.id}">رسالة واتساب</button></div>`).join('')}
    <div class="row" style="margin-top:12px"><button class="btn line" id="rx">إغلاق</button></div>`);
   $('#rx', m).onclick = () => m.remove();
   $$('[data-n]', m).forEach(btn => btn.onclick = () => { const a = aff.find(x => x.id === btn.dataset.n); notifyModal('delay', { id: a.id, customer_name: a.customer_name, phone: a.phone }, MSG.delay({ customer_name: a.customer_name, barber_name: a.barber_name, salon_name: SALON.name, start_at: a.start_at, code: a.code }, a.expected_start_at), a.expected_start_at); });
