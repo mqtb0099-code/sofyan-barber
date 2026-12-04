@@ -37,7 +37,7 @@ function viewHome() {
   <section class="hero">
     <div style="width:84px;height:84px;margin:0 auto">${LOGO_SVG}</div>
     <h1>${esc(s.name)}</h1>
-    <p class="loc">📍 ${esc(s.city || '')}${s.address ? ' - ' + esc(s.address) : ''}</p>
+    ${s.city || s.address ? `<p class="loc">📍 ${[s.city, s.address].filter(Boolean).map(esc).join(' - ')}</p>` : ''}
     <p>${esc(s.description || '')}</p>
     <div class="row c" style="margin-top:16px">
       <a class="btn gold" href="#/book">احجز موعدك</a>
@@ -52,7 +52,7 @@ function viewHome() {
   </section>
   <section class="sec"><h2>الحلاقون</h2>${barbersList(true)}<div class="row c" style="margin-top:12px"><a class="btn line" href="#/barbers">كل الحلاقين ومواعيدهم</a></div></section>
   <section class="sec"><h2>مواعيد العمل</h2><div class="card">${D.barbers.some(b => b.schedule.length) ? allHours() : '<span class="muted">ستظهر مواعيد العمل هنا.</span>'}${s.hours_text ? `<p>${esc(s.hours_text)}</p>` : ''}</div></section>
-  <section class="sec"><h2>التواصل</h2><div class="card"><p style="margin-top:0">📍 ${esc(s.city || '')}${s.address ? ' - ' + esc(s.address) : ''}</p>
+  <section class="sec"><h2>التواصل</h2><div class="card">${s.city || s.address ? `<p style="margin-top:0">📍 ${[s.city, s.address].filter(Boolean).map(esc).join(' - ')}</p>` : ''}
     ${(phoneBtn || waBtn) ? `<div class="row">${phoneBtn}${waBtn}</div>` : '<p class="muted">رقم التواصل سيظهر هنا قريبا.</p>'}</div></section>
   <section class="sec"><h2>عندك حجز؟</h2><div class="card"><div class="row"><a class="btn green" href="#/my">تابع حجزك أو ألغه</a></div></div></section>
   ${footHtml()}`;

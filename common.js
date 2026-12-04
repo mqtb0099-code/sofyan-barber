@@ -117,3 +117,7 @@ const errMsg = e => (e && e.message) ? e.message : String(e);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
 }
+
+// Arabic file picker (the native one shows English text)
+const fileBtn = (id, accept, label) => `<label class="btn line sm filebtn">${label}<input type="file" id="${id}" accept="${accept}" hidden></label><span class="muted fname">لم يتم اختيار ملف</span>`;
+document.addEventListener('change', e => { const t = e.target; if (t.type === 'file') { const n = t.closest('label')?.nextElementSibling; if (n && n.classList.contains('fname')) n.textContent = t.files[0] ? t.files[0].name : 'لم يتم اختيار ملف'; } });

@@ -1,4 +1,4 @@
-const V='sb-v2';
+const V='sb-v3';
 const SHELL=['./','index.html','admin.html','app.css','common.js','customer.js','admin.js','logo.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL).catch(()=>{})));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});

@@ -138,7 +138,7 @@ async function viewHome(quiet) {
   if (!setup.services_priced) todo.push('فعّل خدمة واحدة على الأقل وحدد سعرها (الخدمات)');
   if (!setup.barbers_with_services) todo.push('حدد الخدمات التي يقدمها كل حلاق (الحلاقون)');
   if (!setup.barbers_with_hours) todo.push('حدد مواعيد عمل الحلاقين (الحلاقون)');
-  const last = Number(localStorage.getItem('sb_last_backup') || 0); const stale = !last || (Date.now() - last) > 7 * 864e5;
+  const last = Number(localStorage.getItem('sb_last_backup') || 0); const stale = !todo.length && (!last || (Date.now() - last) > 7 * 864e5);
   const v = $('#view');
   v.innerHTML = `
   ${todo.length ? `<div class="note warn"><b>خطوات لتجهيز الحجز للعملاء:</b><ul style="margin:6px 0 0;padding-inline-start:20px">${todo.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
@@ -257,7 +257,7 @@ async function barberModal(id) {
   const m = modal(`<h3>${b ? 'تعديل ' + esc(b.name) : 'حلاق جديد'}</h3>
   <label class="f" style="margin-top:0">الاسم</label><input class="in" id="bn" value="${esc(b?.name || '')}" maxlength="60">
   <label class="f">نبذة (اختياري)</label><input class="in" id="bi" value="${esc(b?.bio || '')}" maxlength="140">
-  <label class="f">الصورة الشخصية</label><div class="row">${b?.photo_url ? `<img class="avatar" id="bp" src="${esc(b.photo_url)}">` : '<div class="avatar" id="bp">؟</div>'}<input type="file" id="bfile" accept="image/*"></div>
+  <label class="f">الصورة الشخصية</label><div class="row">${b?.photo_url ? `<img class="avatar" id="bp" src="${esc(b.photo_url)}">` : `<div class="avatar" id="bp">${esc((b?.name || '').trim().charAt(0) || '؟')}</div>`}${fileBtn('bfile', 'image/*', 'اختيار صورة')}</div>
   <div class="switch" style="margin-top:10px"><input type="checkbox" id="bfeat" ${b?.is_featured ? 'checked' : ''}><label for="bfeat">الحلاق الأكثر طلبا (يظهر بشكل مميز، بدون تغيير ترتيب المواعيد)</label></div>
   <div class="switch"><input type="checkbox" id="bacc" ${b ? (b.accepting_bookings ? 'checked' : '') : 'checked'}><label for="bacc">يستقبل حجوزات</label></div>
   <div class="switch"><input type="checkbox" id="bact" ${b ? (b.is_active ? 'checked' : '') : 'checked'}><label for="bact">ظاهر للعملاء (نشط)</label></div>
@@ -399,7 +399,7 @@ async function viewSettings() {
   <div class="card" style="margin-top:12px"><h3>إجازات الصالون كله</h3><div id="sho"></div><div class="row"><input class="in" type="date" id="hf" style="width:auto"><input class="in" type="date" id="ht" style="width:auto"><input class="in" id="hr" placeholder="السبب (عيد، إجازة)" style="width:auto"><button class="btn green sm" id="hadd">إضافة</button></div></div>
   <div class="card" style="margin-top:12px"><h3>النسخ الاحتياطي والاستعادة</h3><p class="muted">النسخة ملف يحتوي كل بيانات الصالون (حلاقين، خدمات، عملاء، حجوزات، مدفوعات). احفظها في مكان آمن بشكل دوري.</p>
   <div class="row"><button class="btn green" id="bk">تصدير نسخة احتياطية (JSON)</button><button class="btn line" id="bkc">تصدير الحجوزات (CSV)</button></div>
-  <label class="f">استعادة من ملف نسخة احتياطية (يضيف المفقود فقط ولا يحذف أو يغيّر الموجود)</label><input type="file" id="rs" accept=".json,application/json"><div class="row" style="margin-top:8px"><button class="btn line" id="rsgo">استعادة</button></div></div>
+  <label class="f">استعادة من ملف نسخة احتياطية (يضيف المفقود فقط ولا يحذف أو يغيّر الموجود)</label>${fileBtn('rs', '.json,application/json', 'اختيار ملف')}<div class="row" style="margin-top:8px"><button class="btn line" id="rsgo">استعادة</button></div></div>
   <div class="card" style="margin-top:12px"><h3>تغيير كلمة المرور</h3><p class="muted">الحساب الحالي: <span dir="ltr">${esc(getSession()?.email || '')}</span></p><label class="f" style="margin-top:0">كلمة المرور الجديدة (8 أحرف على الأقل)</label><input class="in" type="password" dir="ltr" id="np" autocomplete="new-password"><div class="row" style="margin-top:12px"><button class="btn green" id="npg">تغيير كلمة المرور</button></div></div>${footHtml()}`;
   $('#ssv').onclick = ev => guard(async () => { if ($('#sn').value.trim().length < 2) throw new Error('اكتب اسم الصالون'); const ph = $('#sp').value.trim(); if (ph && !/^[0-9+\s-]{7,16}$/.test(ph)) throw new Error('رقم الهاتف غير صالح'); await tbl.patch('salons', 'id=eq.' + S.id, { name: $('#sn').value.trim(), city: $('#sc').value.trim() || null, address: $('#sa').value.trim() || null, phone: ph || null, whatsapp: $('#sw').value.trim() || null, description: $('#sd').value.trim() || null, hours_text: $('#sh').value.trim() || null }); await loadAll(); toast('تم حفظ بيانات الصالون'); }, ev.target);
   $('#tsv').onclick = ev => guard(async () => { await tbl.patch('settings', 'salon_id=eq.' + S.id, { bookings_open: $('#to').checked, accept_from: $('#tf').value || '00:00', accept_until: $('#tu').value || '23:59', bookings_start_date: $('#ts').value || null, bookings_end_date: $('#te').value || null, min_lead_minutes: parseInt($('#tl').value, 10) || 0, max_days_ahead: parseInt($('#tm').value, 10) || 14, slot_step_minutes: parseInt($('#tstep').value, 10) || 15, cancel_before_hours: parseInt($('#tc').value, 10) || 0, late_grace_minutes: parseInt($('#tg').value, 10) || 0, cancel_policy_text: $('#tp').value.trim() || T.cancel_policy_text, updated_at: new Date().toISOString() }); await loadAll(); toast('تم حفظ إعدادات الحجز'); }, ev.target);
